@@ -1,0 +1,606 @@
+{
+    "testName": "DISC Personality Test",
+    "description": "Read the 4 words in each of the 24 questions and select the single word that best describes you.",
+    "questions": [
+        {
+            "id": 1,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "절제하는",
+                    "type": "S"
+                },
+                {
+                    "key": "B",
+                    "word": "강력한",
+                    "type": "D"
+                },
+                {
+                    "key": "C",
+                    "word": "꼼꼼한",
+                    "type": "C"
+                },
+                {
+                    "key": "D",
+                    "word": "표현력 있는",
+                    "type": "I"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "개척적인",
+                    "type": "D"
+                },
+                {
+                    "key": "B",
+                    "word": "정확한",
+                    "type": "C"
+                },
+                {
+                    "key": "C",
+                    "word": "흥미진진한",
+                    "type": "I"
+                },
+                {
+                    "key": "D",
+                    "word": "만족스러운",
+                    "type": "S"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "기꺼이 하는",
+                    "type": "S"
+                },
+                {
+                    "key": "B",
+                    "word": "활기 있는",
+                    "type": "I"
+                },
+                {
+                    "key": "C",
+                    "word": "대담한",
+                    "type": "D"
+                },
+                {
+                    "key": "D",
+                    "word": "정교한",
+                    "type": "C"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "논쟁을 좋아하는",
+                    "type": "D"
+                },
+                {
+                    "key": "B",
+                    "word": "회의적인",
+                    "type": "C"
+                },
+                {
+                    "key": "C",
+                    "word": "주저하는",
+                    "type": "S"
+                },
+                {
+                    "key": "D",
+                    "word": "예측할 수 없는",
+                    "type": "I"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "공손한",
+                    "type": "C"
+                },
+                {
+                    "key": "B",
+                    "word": "사교적인",
+                    "type": "I"
+                },
+                {
+                    "key": "C",
+                    "word": "참을성이 있는",
+                    "type": "S"
+                },
+                {
+                    "key": "D",
+                    "word": "무서움을 모르는",
+                    "type": "D"
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "설득력 있는",
+                    "type": "I"
+                },
+                {
+                    "key": "B",
+                    "word": "독립심이 강한",
+                    "type": "D"
+                },
+                {
+                    "key": "C",
+                    "word": "논리적인",
+                    "type": "C"
+                },
+                {
+                    "key": "D",
+                    "word": "온화한",
+                    "type": "S"
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "신중한",
+                    "type": "C"
+                },
+                {
+                    "key": "B",
+                    "word": "차분한",
+                    "type": "S"
+                },
+                {
+                    "key": "C",
+                    "word": "과단성 있는",
+                    "type": "D"
+                },
+                {
+                    "key": "D",
+                    "word": "파티를 좋아하는",
+                    "type": "I"
+                }
+            ]
+        },
+        {
+            "id": 8,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "인기 있는",
+                    "type": "I"
+                },
+                {
+                    "key": "B",
+                    "word": "고집 있는",
+                    "type": "D"
+                },
+                {
+                    "key": "C",
+                    "word": "완벽주의자",
+                    "type": "C"
+                },
+                {
+                    "key": "D",
+                    "word": "인심 좋은",
+                    "type": "S"
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "변화가 많은",
+                    "type": "I"
+                },
+                {
+                    "key": "B",
+                    "word": "수줍음을 타는",
+                    "type": "C"
+                },
+                {
+                    "key": "C",
+                    "word": "느긋한",
+                    "type": "S"
+                },
+                {
+                    "key": "D",
+                    "word": "완고한",
+                    "type": "D"
+                }
+            ]
+        },
+        {
+            "id": 10,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "체계적인",
+                    "type": "C"
+                },
+                {
+                    "key": "B",
+                    "word": "낙관적인",
+                    "type": "I"
+                },
+                {
+                    "key": "C",
+                    "word": "의지가 강한",
+                    "type": "D"
+                },
+                {
+                    "key": "D",
+                    "word": "친절한",
+                    "type": "S"
+                }
+            ]
+        },
+        {
+            "id": 11,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "엄격한",
+                    "type": "D"
+                },
+                {
+                    "key": "B",
+                    "word": "겸손한",
+                    "type": "C"
+                },
+                {
+                    "key": "C",
+                    "word": "상냥한",
+                    "type": "S"
+                },
+                {
+                    "key": "D",
+                    "word": "말주변이 좋은",
+                    "type": "I"
+                }
+            ]
+        },
+        {
+            "id": 12,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "호의적인",
+                    "type": "S"
+                },
+                {
+                    "key": "B",
+                    "word": "빈틈없는",
+                    "type": "C"
+                },
+                {
+                    "key": "C",
+                    "word": "놀기 좋아하는",
+                    "type": "I"
+                },
+                {
+                    "key": "D",
+                    "word": "의지가 강한",
+                    "type": "D"
+                }
+            ]
+        },
+        {
+            "id": 13,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "참신한",
+                    "type": "I"
+                },
+                {
+                    "key": "B",
+                    "word": "모험적인",
+                    "type": "D"
+                },
+                {
+                    "key": "C",
+                    "word": "절제된",
+                    "type": "C"
+                },
+                {
+                    "key": "D",
+                    "word": "신중한",
+                    "type": "S"
+                }
+            ]
+        },
+        {
+            "id": 14,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "참는",
+                    "type": "C"
+                },
+                {
+                    "key": "B",
+                    "word": "성실한",
+                    "type": "S"
+                },
+                {
+                    "key": "C",
+                    "word": "공격적인",
+                    "type": "D"
+                },
+                {
+                    "key": "D",
+                    "word": "매력 있는",
+                    "type": "I"
+                }
+            ]
+        },
+        {
+            "id": 15,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "열정적인",
+                    "type": "I"
+                },
+                {
+                    "key": "B",
+                    "word": "분석적인",
+                    "type": "C"
+                },
+                {
+                    "key": "C",
+                    "word": "동정심이 많은",
+                    "type": "S"
+                },
+                {
+                    "key": "D",
+                    "word": "단호한",
+                    "type": "D"
+                }
+            ]
+        },
+        {
+            "id": 16,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "지도력 있는",
+                    "type": "D"
+                },
+                {
+                    "key": "B",
+                    "word": "충동적인",
+                    "type": "I"
+                },
+                {
+                    "key": "C",
+                    "word": "느린",
+                    "type": "S"
+                },
+                {
+                    "key": "D",
+                    "word": "비판적인",
+                    "type": "C"
+                }
+            ]
+        },
+        {
+            "id": 17,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "일관성 있는",
+                    "type": "C"
+                },
+                {
+                    "key": "B",
+                    "word": "영향력 있는",
+                    "type": "D"
+                },
+                {
+                    "key": "C",
+                    "word": "생기 있는",
+                    "type": "I"
+                },
+                {
+                    "key": "D",
+                    "word": "느긋한",
+                    "type": "S"
+                }
+            ]
+        },
+        {
+            "id": 18,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "유력한",
+                    "type": "I"
+                },
+                {
+                    "key": "B",
+                    "word": "친절한",
+                    "type": "S"
+                },
+                {
+                    "key": "C",
+                    "word": "독립적인",
+                    "type": "D"
+                },
+                {
+                    "key": "D",
+                    "word": "정돈된",
+                    "type": "C"
+                }
+            ]
+        },
+        {
+            "id": 19,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "이상주의적인",
+                    "type": "C"
+                },
+                {
+                    "key": "B",
+                    "word": "평판이 좋은",
+                    "type": "I"
+                },
+                {
+                    "key": "C",
+                    "word": "쾌활한",
+                    "type": "S"
+                },
+                {
+                    "key": "D",
+                    "word": "솔직한",
+                    "type": "D"
+                }
+            ]
+        },
+        {
+            "id": 20,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "참을성 없는",
+                    "type": "D"
+                },
+                {
+                    "key": "B",
+                    "word": "진지한",
+                    "type": "C"
+                },
+                {
+                    "key": "C",
+                    "word": "미루는",
+                    "type": "S"
+                },
+                {
+                    "key": "D",
+                    "word": "감성적인",
+                    "type": "I"
+                }
+            ]
+        },
+        {
+            "id": 21,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "경쟁심이 있는",
+                    "type": "D"
+                },
+                {
+                    "key": "B",
+                    "word": "자발적인",
+                    "type": "I"
+                },
+                {
+                    "key": "C",
+                    "word": "충성스러운",
+                    "type": "S"
+                },
+                {
+                    "key": "D",
+                    "word": "사려 깊은",
+                    "type": "C"
+                }
+            ]
+        },
+        {
+            "id": 22,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "희생적인",
+                    "type": "C"
+                },
+                {
+                    "key": "B",
+                    "word": "이해심이 많은",
+                    "type": "S"
+                },
+                {
+                    "key": "C",
+                    "word": "설득력 있는",
+                    "type": "I"
+                },
+                {
+                    "key": "D",
+                    "word": "용기 있는",
+                    "type": "D"
+                }
+            ]
+        },
+        {
+            "id": 23,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "의존적인",
+                    "type": "S"
+                },
+                {
+                    "key": "B",
+                    "word": "변덕스러운",
+                    "type": "I"
+                },
+                {
+                    "key": "C",
+                    "word": "절제력 있는",
+                    "type": "C"
+                },
+                {
+                    "key": "D",
+                    "word": "밀어붙이는",
+                    "type": "D"
+                }
+            ]
+        },
+        {
+            "id": 24,
+            "options": [
+                {
+                    "key": "A",
+                    "word": "포용력 있는",
+                    "type": "S"
+                },
+                {
+                    "key": "B",
+                    "word": "전통적인",
+                    "type": "C"
+                },
+                {
+                    "key": "C",
+                    "word": "사람을 부추기는",
+                    "type": "I"
+                },
+                {
+                    "key": "D",
+                    "word": "이끌어 가는",
+                    "type": "D"
+                }
+            ]
+        }
+    ]
+}

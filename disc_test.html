@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISC 기질검사</title>
+    <style>
+        /* CSS resets and variables */
+        :root {
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --d-color: #f43f5e;
+            --i-color: #eab308;
+            --s-color: #22c55e;
+            --c-color: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        /* 배경 이미지: 전체 높이의 1.5배(150vh) 크기로 지정하고, 위로 50vh만큼 올려서 하단 2/3만 보이도록 처리 */
+        /* 배경 이미지: 가로 이동을 위해 background-position-x를 변수로 설정(--bg-pos-x) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 150vh;
+            transform: translateY(-50vh);
+            background-image: url('https://cdn.wekoinonia.com/photo/2026/04/29/5ffce6b25497d502.jpg');
+            background-size: cover;
+            background-position: var(--bg-pos-x, 0%) bottom;
+            background-repeat: no-repeat;
+            transition: background-position 0.8s ease-out;
+            z-index: -2;
+        }
+
+        /* 배경 오버레이를 반투명하게 설정하여 배경 이미지와 가독성을 동시에 살림 */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            /* 반투명 흰색 (투명도 20% 더 증가) */
+            backdrop-filter: blur(1px);
+            /* 부드러운 블러 효과 */
+            -webkit-backdrop-filter: blur(6px);
+            z-index: -1;
+        }
+
+        .container {
+            background: transparent;
+            /* 투명하게 변경 */
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Screen transitions */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Start Screen */
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        p.desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            word-break: keep-all;
+        }
+
+        button.btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            width: 100%;
+        }
+
+        button.btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+        }
+
+        button.btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Test Screen */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-text {
+            position: absolute;
+            top: -24px;
+            right: 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .question-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            word-break: keep-all;
+            line-height: 1.4;
+            /* 글씨가 배경에 묻히지 않도록 전용 블러 박스 추가 */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.5);
+            padding: 16px 24px;
+            border-radius: 16px;
+            display: inline-block;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .option-btn {
+            background-color: #ffffff;
+            border: 2px solid #e2e8f0;
+            color: var(--text-main);
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background-color: #f0fdfa;
+            /* light blue/cyan tint */
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.1);
+        }
+
+        .option-btn:active {
+            transform: translateY(0);
+            background-color: #e0f2fe;
+        }
+
+        /* Result Screen */
+        .chart-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 220px;
+            padding: 30px 20px 20px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            justify-content: flex-end;
+            width: 22%;
+        }
+
+        .bar-value {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease 0.8s;
+        }
+
+        .bar-value.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bar-bg {
+            width: 100%;
+            max-width: 48px;
+            height: 120px;
+            background: #f1f5f9;
+            border-radius: 12px 12px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 0%;
+            transition: height 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .bg-D {
+            background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+        }
+
+        .bg-I {
+            background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+        }
+
+        .bg-S {
+            background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+        }
+
+        .bg-C {
+            background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+        }
+
+        .bar-label {
+            margin-top: 12px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .bar-label span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .result-box {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            text-align: left;
+            border: 1px solid #f1f5f9;
+        }
+
+        .result-type-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .result-type-title {
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .result-desc-item {
+            margin-bottom: 16px;
+        }
+
+        .result-desc-item h4 {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .result-desc-item h4::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--primary);
+        }
+
+        .result-desc-item p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            padding-left: 12px;
+            word-break: keep-all;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .badge-D {
+            background: #ffe4e6;
+            color: #e11d48;
+        }
+
+        .badge-I {
+            background: #fef08a;
+            color: #ca8a04;
+        }
+
+        .badge-S {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .badge-C {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0;
+            }
+
+            .container {
+                padding: 30px 20px;
+                border-radius: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                border: none;
+            }
+
+            .option-btn {
+                padding: 16px;
+                font-size: 1.1rem;
+            }
+
+            .chart-container {
+                padding: 20px 10px 15px;
+            }
+
+            .bar-bg {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="hero-icon">📊</div>
+            <h1>DISC 기질검사</h1>
+            <p class="desc">총 24개의 문항으로 이루어져 있습니다.<br>각 문항의 4개 단어 중, 자신을 가장 잘 설명하는 단어 하나를 직관적으로 선택해주세요.</p>
+            <button class="btn-primary" onclick="startTest()">검사 시작하기</button>
+        </div>
+
+        <!-- Test Screen -->
+        <div id="test-screen" class="screen">
+            <div style="position: relative; margin-bottom: 30px;">
+                <div class="progress-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div id="progress-text" class="progress-text">1 / 24</div>
+            </div>
+            <h2 class="question-title">나를 가장 잘 설명하는 단어는?</h2>
+            <div id="options-grid" class="options-grid">
+                <!-- Options will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <h2 style="margin-bottom: 24px; font-weight: 800;">검사 결과</h2>
+
+            <div class="chart-container">
+                <div class="bar-wrapper">
+                    <div class="bar-value" id="score-D">0</div>
+                    <div class="bar-bg">
+                        <div class="bar-fill bg-D" id="bar-D"></div>
+                    </div>
+                    <div class="bar-label">D<span>주도형</span></div>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar-value" id="score-I">0</div>
+                    <div class="bar-bg">
+                        <div class="bar-fill bg-I" id="bar-I"></div>
+                    </div>
+                    <div class="bar-label">I<span>사교형</span></div>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar-value" id="score-S">0</div>
+                    <div class="bar-bg">
+                        <div class="bar-fill bg-S" id="bar-S"></div>
+                    </div>
+                    <div class="bar-label">S<span>안정형</span></div>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar-value" id="score-C">0</div>
+                    <div class="bar-bg">
+                        <div class="bar-fill bg-C" id="bar-C"></div>
+                    </div>
+                    <div class="bar-label">C<span>신중형</span></div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <div id="result-badge" class="badge">핵심 기질</div>
+                <div id="result-name" class="result-type-name">주도형 (Dominance)</div>
+                <div id="result-title" class="result-type-title">목표를 향해 거침없이 나아가는 개척자</div>
+
+                <div class="result-desc-item">
+                    <h4>특징</h4>
+                    <p id="result-features">내용</p>
+                </div>
+                <div class="result-desc-item">
+                    <h4>장점</h4>
+                    <p id="result-pros">내용</p>
+                </div>
+                <div class="result-desc-item" style="margin-bottom: 0;">
+                    <h4>보완할 점</h4>
+                    <p id="result-cons">내용</p>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="resetTest()">다시 검사하기</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { "id": 1, "options": [{ "key": "A", "word": "절제하는", "type": "S" }, { "key": "B", "word": "강력한", "type": "D" }, { "key": "C", "word": "꼼꼼한", "type": "C" }, { "key": "D", "word": "표현력 있는", "type": "I" }] },
+            { "id": 2, "options": [{ "key": "A", "word": "개척적인", "type": "D" }, { "key": "B", "word": "정확한", "type": "C" }, { "key": "C", "word": "흥미진진한", "type": "I" }, { "key": "D", "word": "만족스러운", "type": "S" }] },
+            { "id": 3, "options": [{ "key": "A", "word": "기꺼이 하는", "type": "S" }, { "key": "B", "word": "활기 있는", "type": "I" }, { "key": "C", "word": "대담한", "type": "D" }, { "key": "D", "word": "정교한", "type": "C" }] },
+            { "id": 4, "options": [{ "key": "A", "word": "논쟁을 좋아하는", "type": "D" }, { "key": "B", "word": "회의적인", "type": "C" }, { "key": "C", "word": "주저하는", "type": "S" }, { "key": "D", "word": "예측할 수 없는", "type": "I" }] },
+            { "id": 5, "options": [{ "key": "A", "word": "공손한", "type": "C" }, { "key": "B", "word": "사교적인", "type": "I" }, { "key": "C", "word": "참을성이 있는", "type": "S" }, { "key": "D", "word": "무서움을 모르는", "type": "D" }] },
+            { "id": 6, "options": [{ "key": "A", "word": "설득력 있는", "type": "I" }, { "key": "B", "word": "독립심이 강한", "type": "D" }, { "key": "C", "word": "논리적인", "type": "C" }, { "key": "D", "word": "온화한", "type": "S" }] },
+            { "id": 7, "options": [{ "key": "A", "word": "신중한", "type": "C" }, { "key": "B", "word": "차분한", "type": "S" }, { "key": "C", "word": "과단성 있는", "type": "D" }, { "key": "D", "word": "파티를 좋아하는", "type": "I" }] },
+            { "id": 8, "options": [{ "key": "A", "word": "인기 있는", "type": "I" }, { "key": "B", "word": "고집 있는", "type": "D" }, { "key": "C", "word": "완벽주의자", "type": "C" }, { "key": "D", "word": "인심 좋은", "type": "S" }] },
+            { "id": 9, "options": [{ "key": "A", "word": "변화가 많은", "type": "I" }, { "key": "B", "word": "수줍음을 타는", "type": "C" }, { "key": "C", "word": "느긋한", "type": "S" }, { "key": "D", "word": "완고한", "type": "D" }] },
+            { "id": 10, "options": [{ "key": "A", "word": "체계적인", "type": "C" }, { "key": "B", "word": "낙관적인", "type": "I" }, { "key": "C", "word": "의지가 강한", "type": "D" }, { "key": "D", "word": "친절한", "type": "S" }] },
+            { "id": 11, "options": [{ "key": "A", "word": "엄격한", "type": "D" }, { "key": "B", "word": "겸손한", "type": "C" }, { "key": "C", "word": "상냥한", "type": "S" }, { "key": "D", "word": "말주변이 좋은", "type": "I" }] },
+            { "id": 12, "options": [{ "key": "A", "word": "호의적인", "type": "S" }, { "key": "B", "word": "빈틈없는", "type": "C" }, { "key": "C", "word": "놀기 좋아하는", "type": "I" }, { "key": "D", "word": "의지가 강한", "type": "D" }] },
+            { "id": 13, "options": [{ "key": "A", "word": "참신한", "type": "I" }, { "key": "B", "word": "모험적인", "type": "D" }, { "key": "C", "word": "절제된", "type": "C" }, { "key": "D", "word": "신중한", "type": "S" }] },
+            { "id": 14, "options": [{ "key": "A", "word": "참는", "type": "C" }, { "key": "B", "word": "성실한", "type": "S" }, { "key": "C", "word": "공격적인", "type": "D" }, { "key": "D", "word": "매력 있는", "type": "I" }] },
+            { "id": 15, "options": [{ "key": "A", "word": "열정적인", "type": "I" }, { "key": "B", "word": "분석적인", "type": "C" }, { "key": "C", "word": "동정심이 많은", "type": "S" }, { "key": "D", "word": "단호한", "type": "D" }] },
+            { "id": 16, "options": [{ "key": "A", "word": "지도력 있는", "type": "D" }, { "key": "B", "word": "충동적인", "type": "I" }, { "key": "C", "word": "느린", "type": "S" }, { "key": "D", "word": "비판적인", "type": "C" }] },
+            { "id": 17, "options": [{ "key": "A", "word": "일관성 있는", "type": "C" }, { "key": "B", "word": "영향력 있는", "type": "D" }, { "key": "C", "word": "생기 있는", "type": "I" }, { "key": "D", "word": "느긋한", "type": "S" }] },
+            { "id": 18, "options": [{ "key": "A", "word": "유력한", "type": "I" }, { "key": "B", "word": "친절한", "type": "S" }, { "key": "C", "word": "독립적인", "type": "D" }, { "key": "D", "word": "정돈된", "type": "C" }] },
+            { "id": 19, "options": [{ "key": "A", "word": "이상주의적인", "type": "C" }, { "key": "B", "word": "평판이 좋은", "type": "I" }, { "key": "C", "word": "쾌활한", "type": "S" }, { "key": "D", "word": "솔직한", "type": "D" }] },
+            { "id": 20, "options": [{ "key": "A", "word": "참을성 없는", "type": "D" }, { "key": "B", "word": "진지한", "type": "C" }, { "key": "C", "word": "미루는", "type": "S" }, { "key": "D", "word": "감성적인", "type": "I" }] },
+            { "id": 21, "options": [{ "key": "A", "word": "경쟁심이 있는", "type": "D" }, { "key": "B", "word": "자발적인", "type": "I" }, { "key": "C", "word": "충성스러운", "type": "S" }, { "key": "D", "word": "사려 깊은", "type": "C" }] },
+            { "id": 22, "options": [{ "key": "A", "word": "희생적인", "type": "C" }, { "key": "B", "word": "이해심이 많은", "type": "S" }, { "key": "C", "word": "설득력 있는", "type": "I" }, { "key": "D", "word": "용기 있는", "type": "D" }] },
+            { "id": 23, "options": [{ "key": "A", "word": "의존적인", "type": "S" }, { "key": "B", "word": "변덕스러운", "type": "I" }, { "key": "C", "word": "절제력 있는", "type": "C" }, { "key": "D", "word": "밀어붙이는", "type": "D" }] },
+            { "id": 24, "options": [{ "key": "A", "word": "포용력 있는", "type": "S" }, { "key": "B", "word": "전통적인", "type": "C" }, { "key": "C", "word": "사람을 부추기는", "type": "I" }, { "key": "D", "word": "이끌어 가는", "type": "D" }] }
+        ];
+
+        const traitDetails = {
+            D: {
+                name: "주도형 (Dominance)",
+                title: "목표를 향해 거침없이 나아가는 개척자",
+                features: "도전과 결과를 중시하며, 문제를 해결하는 데에 적극적입니다.",
+                pros: "빠른 결단력과 강한 추진력을 가지고 있으며, 위기 상황에서 리더십을 발휘합니다.",
+                cons: "목표 달성에 집중한 나머지 타인의 감정에 둔감하거나 독단적으로 보일 수 있습니다."
+            },
+            I: {
+                name: "사교형 (Influence)",
+                title: "긍정적인 에너지로 사람들을 이끄는 분위기 메이커",
+                features: "사람들과 어울리는 것을 즐기며, 설득력과 언변이 뛰어납니다.",
+                pros: "열정적이고 낙관적이며, 주변에 활력을 불어넣는 긍정적인 영향력이 있습니다.",
+                cons: "충동적이고 세부적인 사항을 놓치기 쉬우며, 때로는 마무리가 부족할 수 있습니다."
+            },
+            S: {
+                name: "안정형 (Steadiness)",
+                title: "따뜻한 공감으로 평화를 유지하는 든든한 조력자",
+                features: "팀워크와 조화를 중시하며, 일관성 있고 협조적인 태도를 보입니다.",
+                pros: "인내심이 강하고 남의 말을 잘 경청하며, 예측 가능하고 신뢰할 수 있습니다.",
+                cons: "급격한 변화나 갈등을 불편해하며, 자신의 의견이나 감정을 표현하는 데 소극적일 수 있습니다."
+            },
+            C: {
+                name: "신중형 (Conscientiousness)",
+                title: "정확성과 논리를 바탕으로 완벽을 추구하는 분석가",
+                features: "세부 사항에 주의를 기울이며, 분석적이고 체계적으로 접근합니다.",
+                pros: "업무의 완성도가 높고 기준이 명확하며, 논리적인 문제 해결 능력이 뛰어납니다.",
+                cons: "지나친 완벽주의로 인해 의사결정이 지연되거나, 자신과 타인에게 지나치게 엄격할 수 있습니다."
+            }
+        };
+
+        let currentQuestionIndex = 0;
+        let scores = { D: 0, I: 0, S: 0, C: 0 };
+
+        function switchScreen(hideId, showId) {
+            const hideEl = document.getElementById(hideId);
+            const showEl = document.getElementById(showId);
+
+            hideEl.style.opacity = '0';
+            hideEl.style.transform = 'translateY(-20px)';
+
+            setTimeout(() => {
+                hideEl.classList.remove('active');
+                showEl.classList.add('active');
+
+                // Trigger reflow
+                void showEl.offsetWidth;
+
+                showEl.style.opacity = '1';
+                showEl.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        function startTest() {
+            currentQuestionIndex = 0;
+            scores = { D: 0, I: 0, S: 0, C: 0 };
+            renderQuestion();
+            switchScreen('start-screen', 'test-screen');
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+
+            // 배경 이미지 이동 (진행률에 따라 0%에서 100%로 이동)
+            const bgPosPercent = (currentQuestionIndex / questions.length) * 100;
+            document.documentElement.style.setProperty('--bg-pos-x', `${bgPosPercent}%`);
+
+            // Update progress
+            const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('progress-text').innerText = `${currentQuestionIndex + 1} / ${questions.length}`;
+
+            // Render options with slight delay for animation
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt.word;
+                btn.style.opacity = '0';
+                btn.style.transform = 'translateY(10px)';
+                btn.style.transition = 'all 0.3s ease';
+
+                btn.onclick = () => selectOption(opt.type);
+                optionsGrid.appendChild(btn);
+
+                // Staggered entrance animation
+                setTimeout(() => {
+                    btn.style.opacity = '1';
+                    btn.style.transform = 'translateY(0)';
+                }, 50 * index);
+            });
+        }
+
+        function selectOption(type) {
+            scores[type]++;
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('progress-bar').style.width = '100%';
+                setTimeout(() => {
+                    showResult();
+                }, 300);
+            }
+        }
+
+        function showResult() {
+            document.documentElement.style.setProperty('--bg-pos-x', '100%');
+            switchScreen('test-screen', 'result-screen');
+
+            // Calculate Max Score Type
+            let maxScore = -1;
+            let maxType = 'D';
+            const types = ['D', 'I', 'S', 'C'];
+
+            types.forEach(type => {
+                if (scores[type] > maxScore) {
+                    maxScore = scores[type];
+                    maxType = type;
+                }
+            });
+
+            // Render Chart
+            types.forEach(type => {
+                const barFill = document.getElementById(`bar-${type}`);
+                const barValue = document.getElementById(`score-${type}`);
+
+                // Reset state
+                barFill.style.height = '0%';
+                barValue.classList.remove('show');
+                barValue.innerText = scores[type];
+
+                // Animate
+                setTimeout(() => {
+                    // Scale relatively to the highest score to make chart dynamic
+                    const visualPercent = (scores[type] / Math.max(maxScore, 1)) * 100;
+                    barFill.style.height = `${visualPercent}%`;
+
+                    setTimeout(() => {
+                        barValue.classList.add('show');
+                    }, 800);
+                }, 500);
+            });
+
+            // Render Details
+            const details = traitDetails[maxType];
+
+            const badge = document.getElementById('result-badge');
+            badge.className = `badge badge-${maxType}`;
+            badge.innerText = `가장 높은 기질: ${maxType}형`;
+
+            document.getElementById('result-name').innerText = details.name;
+            document.getElementById('result-name').style.color = getComputedStyle(document.documentElement).getPropertyValue(`--${maxType.toLowerCase()}-color`).trim();
+
+            document.getElementById('result-title').innerText = `"${details.title}"`;
+            document.getElementById('result-features').innerText = details.features;
+            document.getElementById('result-pros').innerText = details.pros;
+            document.getElementById('result-cons').innerText = details.cons;
+        }
+
+        function resetTest() {
+            // Reset chart visual states
+            ['D', 'I', 'S', 'C'].forEach(type => {
+                document.getElementById(`bar-${type}`).style.height = '0%';
+                document.getElementById(`score-${type}`).classList.remove('show');
+            });
+
+            document.getElementById('progress-bar').style.width = '0%';
+            document.documentElement.style.setProperty('--bg-pos-x', '0%');
+
+            setTimeout(() => {
+                switchScreen('result-screen', 'start-screen');
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>
